@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+<title>Pro Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <div id="loader">
+        <div class="spinner"></div>
+    </div> 
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>⚡ Tracker</h2>
+
+    <ul>
+      <li onclick="showPage('dashboard', this)">📊 Dashboard</li>
+      <li onclick="showPage('goals', this)">🎯 Goals</li>
+      <li onclick="showPage('profile', this)">👤 Profile</li>
+    </ul>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="dashboardPage" class="page">
+
+    <div class="header">
+
+  <h1> 🏃‍♀️ Pro Habit Tracker </h1>
+
+  <!-- 🔥 STREAK SECTION -->
+<div class="streak-section">
+
+  <div class="streak-card">
+    <h2 id="streakDays">0</h2>
+    <p>DAY STREAK 🔥</p>
+  </div>
+<br>
+  <div class="streak-card">
+    <h2 id="bestDays">0</h2>
+    <p>BEST STREAK 🏆</p>
+  </div>
+
+</div>
+
+  <div class="calendar">
+    <span>📅</span>
+    <select id="monthSelect"></select>
+    <select id="yearSelect"></select>
+  </div>
+
+</div>
+
+
+      
+    </div>
+    <button id="installBtn" style="display:none;">⬇ Install App</button>
+       
+      <div class="table-container">
+        <table id="tracker"></table>
+      </div>
+
+    <div class="stats">
+        <p>📊 Weekly Avg: <span id="weekly">0%</span></p>
+        <p>📈 Monthly Avg: <span id="monthly">0%</span></p>
+        <p>⚡ Improvement: <span id="improve">0%</span></p>
+        <p>🔥 Current Streak: <span id="streak">0</span></p>
+        <p>🏆 Best Streak: <span id="bestStreak">0</span></p>
+    </div>
+
+    
+
+      <!-- FIXED GRAPH -->
+      <div class="chart-container">
+        <canvas id="progressChart"></canvas>
+      </div>
+
+    </div>
+
+    <!-- GOALS -->
+    <div id="goalsPage" class="page" style="display:none;">
+      <h2>🎯 Set Goal</h2>
+
+      <div class="goal-box">
+        <input type="number" id="goalInput" placeholder="Enter goal %">
+        <button onclick="saveGoal()">Save</button>
+        <p id="goalDisplay"></p>
+      </div>
+
+      <div class="goal-progress">
+        <div id="goalBar"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="profilePage" class="page" style="display:none;">
+
+      <div class="profile-card">
+
+        <div class="avatar">
+          👤
+          <input type="file" id="avatarInput">
+        </div>
+
+        <h2 id="username">Hrushi Suthar</h2>
+        <!-- 
+        <input type="text" id="nameInput" placeholder="Enter new name"> 
+        <button onclick="saveName()">Save Name</button>
+        -->
+        <div id="badges"></div>
+
+        <button class="logout-btn" onclick="logout()">Logout</button> 
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
